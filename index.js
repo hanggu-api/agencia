@@ -24,6 +24,14 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'public'));
 
 // --- ROTAS DA API ---
+app.get('/', (req, res) => {
+  res.status(200).send({
+    status: 'online',
+    message: '🚀 Agência Backend está funcionando!',
+    timestamp: new Date().toISOString()
+  });
+});
+
 // Usa o roteador principal para todas as rotas que começam com /api
 app.use('/api', mainRouter);
 
