@@ -29,7 +29,12 @@ app.use('/api', mainRouter);
 
 // --- INICIALIZAÇÃO DO SERVIDOR ---
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`🚀 Servidor rodando na porta ${PORT}`);
-  console.log(`🔗 URL do Frontend permitida (CORS): ${process.env.FRONTEND_URL}`);
-});
+
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`🚀 Servidor rodando na porta ${PORT}`);
+    console.log(`🔗 URL do Frontend permitida (CORS): ${process.env.FRONTEND_URL}`);
+  });
+}
+
+module.exports = app;
